@@ -1,0 +1,2623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="拾光录">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#E8A87C">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23E8A87C'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white'%3E🌿%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giannis · 拾光录</title>
+<script src="https://cdn.tailwindcss.com">
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/markdown-it/13.0.1/markdown-it.min.js">
+</script>
+<style>
+/* =============================================
+   CSS Variables - Warm Theme
+   ============================================= */
+:root {
+  --bg: #FFF8F0;
+  --bg-alt: #FFFDF8;
+  --card: #FFFFFF;
+  --card-hover: #FFFAF5;
+  --primary: #E8A87C;
+  --primary-dark: #D4956B;
+  --primary-light: #F5DCC8;
+  --accent: #F4C2C2;
+  --gold: #D4A574;
+  --gold-light: #FDF0D5;
+  --text: #5D4037;
+  --text-light: #8D6E63;
+  --text-muted: #B8A090;
+  --border: #F0E0D0;
+  --border-light: #F8EDE5;
+  --success: #A8D5BA;
+  --success-light: #E8F5E9;
+  --shadow: 0 2px 16px rgba(181, 136, 99, 0.08);
+  --shadow-hover: 0 8px 30px rgba(181, 136, 99, 0.15);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-serif: 'Georgia', 'Noto Serif SC', serif;
+  --font-sans: system-ui, -apple-system, 'PingFang SC', sans-serif;
+}
+
+/* Dark Mode Variables */
+.dark {
+  --bg: #2C2420;
+  --bg-alt: #352B26;
+  --card: #3D322C;
+  --card-hover: #4A3D36;
+  --primary: #E8A87C;
+  --primary-dark: #D4956B;
+  --primary-light: #5D4A3E;
+  --accent: #8B6B6B;
+  --gold: #B8945A;
+  --gold-light: #4A3D2C;
+  --text: #EDE0D8;
+  --text-light: #C4B4A8;
+  --text-muted: #8E7A6E;
+  --border: #4A3D36;
+  --border-light: #3D322C;
+  --shadow: 0 2px 16px rgba(0,0,0,0.2);
+  --shadow-hover: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+/* =============================================
+   Base Styles
+   ============================================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.4s ease, color 0.4s ease;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+::selection { background: var(--primary-light); color: var(--text); }
+
+/* =============================================
+   Scrollbar
+   ============================================= */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* =============================================
+   Animations
+   ============================================= */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes slideInRight { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideInLeft { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes sparkle {
+  0% { transform: scale(0) rotate(0deg); opacity: 1; }
+  100% { transform: scale(1.5) rotate(180deg); opacity: 0; }
+}
+@keyframes confetti-fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+@keyframes typewriter { from { width: 0; } to { width: 100%; } }
+@keyframes toastIn { from { opacity: 0; transform: translateY(-20px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes toastOut { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(-20px) scale(0.95); } }
+@keyframes starPulse { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.2) rotate(15deg); } }
+@keyframes rainbow { 
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+.animate-fade-in { animation: fadeIn 0.5s ease forwards; }
+.animate-fade-in-up { animation: fadeInUp 0.6s ease forwards; }
+.animate-scale-in { animation: scaleIn 0.4s ease forwards; }
+.animate-slide-right { animation: slideInRight 0.4s ease forwards; }
+.animate-slide-left { animation: slideInLeft 0.4s ease forwards; }
+.animate-pulse-once { animation: pulse 0.6s ease; }
+
+.page-enter { animation: fadeInUp 0.5s ease forwards; }
+
+/* =============================================
+   Component Styles
+   ============================================= */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-light);
+  transition: var(--transition);
+}
+.card:hover { box-shadow: var(--shadow-hover); }
+
+.card-header {
+  padding: 18px 22px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid var(--border-light);
+  transition: var(--transition);
+}
+.card-header:hover { background: var(--card-hover); }
+.card-header .icon { font-size: 1.3rem; line-height: 1; }
+.card-header .title { font-size: 0.95rem; font-weight: 600; color: var(--text); flex: 1; }
+.card-header .arrow { transition: transform 0.3s ease; color: var(--text-muted); font-size: 0.8rem; }
+.card-header .arrow.open { transform: rotate(180deg); }
+
+.card-body { padding: 0 22px 18px; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; }
+.card-body.collapsed { max-height: 0 !important; padding: 0 22px !important; }
+
+.card-body textarea, .review-textarea {
+  width: 100%;
+  min-height: 70px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  resize: vertical;
+  transition: var(--transition);
+  font-family: var(--font-sans);
+  outline: none;
+}
+.card-body textarea:focus, .review-textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(232, 168, 124, 0.15);
+  background: var(--card);
+}
+.card-body textarea::placeholder { color: var(--text-muted); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: var(--font-sans);
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(232, 168, 124, 0.3); }
+.btn-primary:active { transform: translateY(0); }
+.btn-secondary { background: var(--border-light); color: var(--text); }
+.btn-secondary:hover { background: var(--border); }
+.btn-ghost { background: transparent; color: var(--text-light); }
+.btn-ghost:hover { background: var(--border-light); color: var(--text); }
+.btn-success { background: var(--success); color: #2C5A3A; }
+.btn-success:hover { background: #95C9A8; transform: translateY(-1px); }
+.btn-danger { background: #F4C2C2; color: #8B3A3A; }
+.btn-danger:hover { background: #EEA8A8; }
+.btn-sm { padding: 6px 14px; font-size: 0.82rem; }
+.btn-icon { width: 38px; height: 38px; padding: 0; border-radius: 50%; font-size: 1.1rem; }
+
+/* Toast */
+.toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+.toast {
+  background: var(--card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 14px 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  animation: toastIn 0.35s ease forwards;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  max-width: 380px;
+}
+.toast.out { animation: toastOut 0.3s ease forwards; }
+.toast-icon { font-size: 1.2rem; }
+
+/* Modal */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(4px);
+  z-index: 8000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.25s ease;
+}
+.modal-content {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  max-width: 540px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.15);
+  animation: scaleIn 0.35s ease;
+}
+.modal-content.wide { max-width: 680px; }
+.modal-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 16px; }
+.modal-body { margin-bottom: 20px; line-height: 1.7; }
+.modal-footer { display: flex; gap: 10px; justify-content: flex-end; }
+
+/* Form elements */
+.input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  color: var(--text);
+  font-size: 0.9rem;
+  transition: var(--transition);
+  outline: none;
+  font-family: var(--font-sans);
+}
+.input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(232, 168, 124, 0.15); }
+.select {
+  appearance: none;
+  padding: 10px 36px 10px 14px;
+  background: var(--bg-alt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238D6E63' d='M6 8L1 3h10z'/%3E%3C/svg%3E") no-repeat right 12px center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 0.9rem;
+  cursor: pointer;
+  outline: none;
+  transition: var(--transition);
+}
+.select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(232, 168, 124, 0.15); }
+
+/* Toggle switch */
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 44px; height: 24px;
+  cursor: pointer;
+}
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle-slider {
+  position: absolute; inset: 0;
+  background: var(--border);
+  border-radius: 24px;
+  transition: var(--transition);
+}
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 20px; height: 20px;
+  left: 2px; top: 2px;
+  background: #fff;
+  border-radius: 50%;
+  transition: var(--transition);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+.toggle input:checked + .toggle-slider { background: var(--primary); }
+.toggle input:checked + .toggle-slider::before { transform: translateX(20px); }
+
+/* Navigation */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-light);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.nav-item:hover { background: var(--border-light); color: var(--text); }
+.nav-item.active { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(232, 168, 124, 0.3); }
+
+/* Confetti */
+.confetti-container { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
+.confetti {
+  position: absolute;
+  width: 10px; height: 10px;
+  border-radius: 2px;
+  animation: confetti-fall linear forwards;
+}
+
+/* Star badge for special days */
+.star-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  animation: starPulse 2s ease infinite;
+}
+.star-badge.gold { background: var(--gold-light); color: var(--gold); }
+.star-badge.pink { background: #FFF0F0; color: #D49595; }
+
+/* Week review reminder */
+.reminder-banner {
+  background: linear-gradient(135deg, var(--gold-light), #FFF5E6);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  animation: fadeInUp 0.6s ease;
+}
+
+/* Gallery card */
+.gallery-card {
+  background: var(--card);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
+  padding: 14px;
+  cursor: pointer;
+  transition: var(--transition);
+  overflow: hidden;
+}
+.gallery-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--primary-light);
+}
+.gallery-card .date { font-size: 0.82rem; color: var(--text-light); font-weight: 600; }
+.gallery-card .preview { font-size: 0.85rem; color: var(--text); line-height: 1.5; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.gallery-card .tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
+
+/* Calendar */
+.calendar-day {
+  width: 100%; aspect-ratio: 1;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+}
+.calendar-day:hover { background: var(--border-light); }
+.calendar-day.has-entry { background: var(--primary-light); color: var(--text); font-weight: 600; }
+.calendar-day.has-entry.special { background: var(--gold-light); color: var(--gold); font-weight: 700; }
+.calendar-day.today { border: 2px solid var(--primary); font-weight: 700; }
+.calendar-day .dot {
+  position: absolute; bottom: 2px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.calendar-day .star-icon { position: absolute; top: -2px; right: -2px; font-size: 0.7rem; }
+
+/* Typewriter effect */
+.typewriter-text { display: inline; overflow: hidden; white-space: pre-wrap; animation: typewriter 1.5s steps(40) forwards; }
+
+/* Progress bar */
+.progress-bar {
+  height: 8px;
+  background: var(--border-light);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--gold));
+  border-radius: 10px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Stat card */
+.stat-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+  border: 1px solid var(--border-light);
+  transition: var(--transition);
+}
+.stat-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+.stat-number { font-size: 2rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+.stat-label { font-size: 0.82rem; color: var(--text-light); margin-top: 4px; }
+
+/* Settings section */
+.settings-section { margin-bottom: 28px; }
+.settings-section-title { font-size: 1rem; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.settings-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-light); }
+.settings-row:last-child { border-bottom: none; }
+.settings-label { font-size: 0.9rem; }
+.settings-desc { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal-content { padding: 20px; max-width: 95%; }
+  .nav-item { padding: 8px 14px; font-size: 0.82rem; }
+  .stat-card { padding: 14px; }
+  .stat-number { font-size: 1.5rem; }
+}
+
+/* Markdown preview */
+.md-preview h1 { font-size: 1.5rem; font-weight: 700; margin: 16px 0 8px; }
+.md-preview h2 { font-size: 1.2rem; font-weight: 600; margin: 14px 0 6px; }
+.md-preview h3 { font-size: 1.05rem; font-weight: 600; margin: 12px 0 4px; }
+.md-preview p { margin: 8px 0; line-height: 1.8; }
+.md-preview ul, .md-preview ol { margin: 8px 0; padding-left: 24px; }
+.md-preview li { margin: 4px 0; line-height: 1.7; }
+.md-preview blockquote {
+  border-left: 3px solid var(--primary);
+  padding: 8px 16px;
+  margin: 12px 0;
+  background: var(--bg-alt);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-light);
+  font-style: italic;
+}
+.md-preview code {
+  background: var(--border-light);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+.md-preview hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+/* Loading skeleton */
+.skeleton {
+  background: linear-gradient(90deg, var(--border-light) 25%, var(--card-hover) 50%, var(--border-light) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* Empty state icon */
+.empty-icon { font-size: 4rem; opacity: 0.6; }
+
+/* =============================================
+   PWA + Mobile Enhancements
+   ============================================= */
+/* Bottom nav for mobile */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0; right: 0;
+  display: none;
+  background: rgba(255, 248, 240, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border-light);
+  padding: 6px 0 env(safe-area-inset-bottom, 6px);
+  z-index: 100;
+}
+.dark .bottom-nav { background: rgba(44, 36, 32, 0.92); }
+.bottom-nav-inner {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 10px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: var(--transition);
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.bottom-nav-item .nav-icon { font-size: 1.3rem; line-height: 1; }
+.bottom-nav-item.active { color: var(--primary); }
+.bottom-nav-item.active .nav-icon { transform: scale(1.1); }
+
+/* Mobile body padding for bottom nav */
+@media (max-width: 768px) {
+  body { padding-bottom: 70px; }
+  .bottom-nav { display: block; }
+  /* Increase touch targets */
+  .btn { padding: 12px 22px; min-height: 44px; }
+  .btn-sm { padding: 8px 14px; min-height: 38px; }
+  .card-body textarea, .review-textarea { min-height: 80px; font-size: 1rem; padding: 14px; }
+  .calendar-day { min-height: 36px; }
+  /* Hide desktop nav on mobile */
+  header .nav-item { display: none; }
+  header { height: 56px !important; }
+  /* Better modal on mobile */
+  .modal-content { max-width: 100%; margin: 10px; border-radius: var(--radius); max-height: 90vh; }
+  /* Bigger stat cards */
+  .stat-card { padding: 16px 12px; }
+  .stat-number { font-size: 1.6rem; }
+}
+@media (min-width: 769px) {
+  .bottom-nav { display: none !important; }
+  body { padding-bottom: 0; }
+}
+
+/* Pull-to-refresh hint (mobile) */
+.ptr-hint {
+  display: none;
+  text-align: center;
+  padding: 20px 0 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  animation: fadeIn 0.5s ease;
+}
+@media (max-width: 768px) {
+  .ptr-hint { display: block; }
+}
+
+/* Safe area for notch phones */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .bottom-nav { padding-bottom: env(safe-area-inset-bottom); }
+  main { padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
+}
+
+/* Improved mobile scroll */
+@media (max-width: 768px) {
+  .card-body { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .gallery-card { -webkit-tap-highlight-color: transparent; }
+  .gallery-card:active { transform: scale(0.97); }
+}
+
+</style>
+</head>
+<body>
+<!-- =============================================
+     Header / Navigation
+     ============================================= -->
+<header class="sticky top-0 z-50 backdrop-blur-xl" style="background: rgba(255,248,240,0.85); border-bottom: 1px solid var(--border-light); transition: background 0.4s;">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <!-- Logo -->
+    <div class="flex items-center gap-2 cursor-pointer" onclick="navigate('daily')">
+      <span style="font-size: 1.6rem;">🌿</span>
+      <span style="font-family: var(--font-serif); font-weight: 700; font-size: 1.1rem; color: var(--text);">
+        Giannis · 拾光录
+      </span>
+    </div>
+    <!-- Navigation -->
+    <nav class="flex items-center gap-1 sm:gap-2">
+      <a class="nav-item active" data-route="daily" href="#/daily" onclick="navigate('daily')">📝 今日</a>
+      <a class="nav-item" data-route="gallery" href="#/gallery" onclick="navigate('gallery')">📅 回顾</a>
+      <a class="nav-item" data-route="stats" href="#/stats" onclick="navigate('stats')">📊 统计</a>
+      <a class="nav-item" data-route="weekly" href="#/weekly" onclick="navigate('weekly')">📋 周记</a>
+      <a class="nav-item" data-route="settings" href="#/settings" onclick="navigate('settings')">⚙️</a>
+    </nav>
+  </div>
+</header>
+
+<!-- =============================================
+     Toast Container
+     ============================================= -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- =============================================
+     Modal Container
+     ============================================= -->
+<div id="modal-container"></div>
+
+<!-- =============================================
+     Confetti Container
+     ============================================= -->
+<div id="confetti-container" class="confetti-container" style="display:none;"></div>
+
+<!-- =============================================
+     Main Content
+     ============================================= -->
+<main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+  <!-- ========== DAILY JOURNAL PAGE ========== -->
+  <div class="ptr-hint">↓ 下拉刷新</div>
+  <div id="page-daily" class="page-content" style="display:none;">
+    <!-- Date Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 animate-fade-in">
+      <div>
+        <div style="font-size: 1.3rem; font-weight: 700; color: var(--text);" id="daily-date-display">☀️ 加载中...</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;" id="daily-date-sub">记录属于今天的故事</div>
+      </div>
+      <div class="flex items-center gap-3 flex-wrap">
+        <!-- Date Picker -->
+        <input type="date" id="daily-date-picker" class="input" style="width:auto; padding:8px 12px; font-size:0.85rem;" onchange="onDailyDateChange()">
+        <!-- Label Selector -->
+        <select id="daily-label" class="select" style="width:auto; padding:8px 32px 8px 12px; font-size:0.85rem;" onchange="onDailyLabelChange()">
+          <option value="">✨ 不标注</option>
+          <option value="🎂 生日">🎂 生日</option>
+          <option value="⭐ 重要的一天">⭐ 重要的一天</option>
+          <option value="🎉 纪念日">🎉 纪念日</option>
+          <option value="✍️ 自定义">✍️ 自定义</option>
+        </select>
+        <input type="text" id="daily-custom-label" placeholder="自定义备注..." class="input" style="width:auto; max-width:150px; padding:8px 12px; font-size:0.85rem; display:none;" oninput="onDailyLabelInput()">
+      </div>
+    </div>
+
+    <!-- Daily Sections -->
+    <div id="daily-sections" class="space-y-3">
+      <!-- Sections will be rendered by JS -->
+    </div>
+
+    <!-- Bottom Toolbar -->
+    <div class="flex items-center justify-between mt-6 gap-3 flex-wrap animate-fade-in-up" style="animation-delay:0.2s;">
+      <div class="flex items-center gap-3">
+        <button class="btn btn-primary" onclick="saveDailyEntry()">💾 保存</button>
+        <button class="btn btn-secondary" onclick="toggleDailyPreview()">🔍 预览</button>
+        <span id="daily-word-count" style="font-size:0.8rem; color:var(--text-muted);"></span>
+      </div>
+      <button class="btn btn-ghost" onclick="openAIStation()" style="border:1px solid var(--primary-light);">✨ AI 加油站</button>
+    </div>
+
+    <!-- Preview Area -->
+    <div id="daily-preview" class="card md-preview" style="display:none; margin-top:20px; padding:24px 28px;"></div>
+  </div>
+
+  <!-- ========== WEEKLY REVIEW PAGE ========== -->
+  <div id="page-weekly" class="page-content" style="display:none;">
+    <!-- Weekly Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 animate-fade-in">
+      <div>
+        <div style="font-size: 1.3rem; font-weight: 700; color: var(--text);">🌿 WEEKLY REVIEW</div>
+        <div style="font-size: 0.9rem; color: var(--text-light); margin-top: 2px;" id="weekly-date-range">第 ? 周 · 加载中...</div>
+      </div>
+      <select id="weekly-selector" class="select" style="width:auto; padding:8px 32px 8px 12px; font-size:0.85rem;" onchange="loadWeeklyReview()"></select>
+    </div>
+
+    <!-- Weekly Diary Overview -->
+    <div id="weekly-diary-list" class="card p-4 mb-5 animate-fade-in-up" style="animation-delay:0.1s;">
+      <div style="font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:6px;">📋 本周日记一览</div>
+      <div id="weekly-diary-items" style="font-size:0.9rem; line-height:2;"></div>
+    </div>
+
+    <!-- Weekly Sections -->
+    <div id="weekly-sections" class="space-y-3 animate-fade-in-up" style="animation-delay:0.15s;">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Weekly Footer -->
+    <div class="flex items-center gap-3 mt-6 flex-wrap animate-fade-in-up" style="animation-delay:0.2s;">
+      <button class="btn btn-primary" onclick="saveWeeklyReview()">💾 保存周复盘</button>
+      <button class="btn btn-ghost" onclick="aiAssistWeekly()" style="border:1px solid var(--primary-light);">🤖 AI 辅助撰写</button>
+      <span id="weekly-status" style="font-size:0.85rem; color:var(--text-muted);"></span>
+    </div>
+  </div>
+
+  <!-- ========== GALLERY PAGE ========== -->
+  <div id="page-gallery" class="page-content" style="display:none;">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 animate-fade-in">
+      <div>
+        <div style="font-size: 1.3rem; font-weight: 700; color: var(--text);">📅 时光花园</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted);">翻翻过去的回忆吧</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button class="btn btn-sm btn-secondary" id="gallery-view-calendar" onclick="setGalleryView('calendar')">📅 日历</button>
+        <button class="btn btn-sm btn-primary" id="gallery-view-cards" onclick="setGalleryView('cards')">🃏 卡片</button>
+      </div>
+    </div>
+
+    <!-- Calendar View -->
+    <div id="gallery-calendar" class="animate-fade-in">
+      <div class="card p-4 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <button class="btn btn-sm btn-ghost" onclick="changeMonth(-1)">‹ 上月</button>
+          <span style="font-weight:700; font-size:1.05rem;" id="gallery-month-label">2026年6月</span>
+          <button class="btn btn-sm btn-ghost" onclick="changeMonth(1)">下月 ›</button>
+        </div>
+        <div id="gallery-calendar-grid" class="grid grid-cols-7 gap-1 text-center"></div>
+      </div>
+    </div>
+
+    <!-- Cards Timeline View -->
+    <div id="gallery-cards" style="display:none;" class="animate-fade-in">
+      <div class="flex items-center gap-2 mb-4 flex-wrap">
+        <span style="font-weight:600; font-size:0.95rem;">最近 30 天</span>
+        <span id="gallery-streak" style="font-size:0.82rem; color:var(--text-muted);"></span>
+      </div>
+      <div id="gallery-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+      <div id="gallery-load-more" class="text-center mt-4" style="display:none;">
+        <button class="btn btn-sm btn-ghost" onclick="loadMoreGallery()">加载更多...</button>
+      </div>
+    </div>
+
+    <!-- Gallery Stats Bar -->
+    <div id="gallery-stats" class="flex flex-wrap gap-4 mt-5 p-4" style="background:var(--bg-alt); border-radius:var(--radius); border:1px solid var(--border-light);">
+      <div><span style="font-weight:700; color:var(--primary);" id="gallery-stat-days">0</span> <span style="font-size:0.85rem; color:var(--text-muted);">天记录</span></div>
+      <div><span style="font-weight:700; color:var(--primary);" id="gallery-stat-streak">0</span> <span style="font-size:0.85rem; color:var(--text-muted);">🔥 最长连续</span></div>
+      <div><span style="font-weight:700; color:var(--primary);" id="gallery-stat-words">0</span> <span style="font-size:0.85rem; color:var(--text-muted);">总字数</span></div>
+    </div>
+  </div>
+
+  <!-- ========== STATS PAGE ========== -->
+  <div id="page-stats" class="page-content" style="display:none;">
+    <div class="mb-6 animate-fade-in">
+      <div style="font-size:1.3rem; font-weight:700; color:var(--text);">📊 我的时光年鉴</div>
+      <div style="font-size:0.85rem; color:var(--text-muted);">看着这些数字，你会为自己骄傲的</div>
+    </div>
+
+    <!-- Top Stats -->
+    <div id="stats-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 animate-fade-in-up" style="animation-delay:0.1s;"></div>
+
+    <!-- Monthly Heatmap -->
+    <div class="card p-4 sm:p-6 mb-5 animate-fade-in-up" style="animation-delay:0.15s;">
+      <div style="font-weight:600; margin-bottom:14px;">月度记录热力图</div>
+      <div id="stats-heatmap" class="grid grid-cols-12 gap-2"></div>
+    </div>
+
+    <!-- Achievements -->
+    <div class="card p-4 sm:p-6 animate-fade-in-up" style="animation-delay:0.2s;">
+      <div style="font-weight:600; margin-bottom:14px;">🏆 成就殿堂</div>
+      <div id="stats-achievements" class="grid gap-3"></div>
+    </div>
+  </div>
+
+  <!-- ========== SETTINGS PAGE ========== -->
+  <div id="page-settings" class="page-content" style="display:none;">
+    <div class="mb-6 animate-fade-in">
+      <div style="font-size:1.3rem; font-weight:700; color:var(--text);">⚙️ 设置</div>
+      <div style="font-size:0.85rem; color:var(--text-muted);">定制属于你的拾光录</div>
+    </div>
+
+    <div class="space-y-5">
+      <!-- Storage Settings -->
+      <div class="card p-4 sm:p-6 animate-fade-in-up" style="animation-delay:0.1s;">
+        <div class="settings-section-title">📁 存储</div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">日记存放路径</div>
+            <div class="settings-desc" id="settings-path-display">尚未选择</div>
+          </div>
+          <button class="btn btn-sm btn-secondary" onclick="selectStorageFolder()">选择文件夹</button>
+        </div>
+        <div id="settings-mobile-note" style="display:none;" class="settings-row">
+          <div>
+            <div class="settings-label">📱 手机模式</div>
+            <div class="settings-desc">数据存储在浏览器本地存储中（localStorage）</div>
+          </div>
+          <span style="font-size:0.85rem;color:var(--text-muted);">离线可用</span>
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">文件格式</div>
+            <div class="settings-desc">Markdown (.md) 格式存储</div>
+          </div>
+          <span style="font-size:0.85rem; color:var(--text-muted);">.md</span>
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">导出全部日记</div>
+            <div class="settings-desc">打包下载所有日记和复盘</div>
+          </div>
+          <button class="btn btn-sm btn-secondary" onclick="exportAll()">📦 导出</button>
+        </div>
+      </div>
+
+      <!-- AI Settings -->
+      <div class="card p-4 sm:p-6 animate-fade-in-up" style="animation-delay:0.15s;">
+        <div class="settings-section-title">🤖 AI 服务</div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">启用 AI 功能</div>
+            <div class="settings-desc">开启后可以使用 AI 加油站和辅助撰写</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="settings-ai-enabled" onchange="saveSettings()">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">API 地址</div>
+            <div class="settings-desc">兼容 OpenAI 格式的 API 端点</div>
+          </div>
+          <input type="text" id="settings-ai-url" class="input" style="width:220px; font-size:0.82rem;" placeholder="https://api.deepseek.com/v1" onchange="saveSettings()">
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">API Key</div>
+            <div class="settings-desc">你的 API 密钥</div>
+          </div>
+          <input type="password" id="settings-ai-key" class="input" style="width:220px; font-size:0.82rem;" placeholder="sk-..." onchange="saveSettings()">
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">模型</div>
+            <div class="settings-desc">选择使用的 AI 模型</div>
+          </div>
+          <select id="settings-ai-model" class="select" style="width:auto;" onchange="saveSettings()">
+            <option value="deepseek-chat">DeepSeek Chat</option>
+            <option value="deepseek-reasoner">DeepSeek Reasoner</option>
+            <option value="gpt-4o-mini">GPT-4o-mini</option>
+            <option value="gpt-4o">GPT-4o</option>
+          </select>
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">图片生成 API (阿里百炼)</div>
+            <div class="settings-desc">用于 AI 生成插画</div>
+          </div>
+          <input type="password" id="settings-bailian-key" class="input" style="width:220px; font-size:0.82rem;" placeholder="sk-..." onchange="saveSettings()">
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">AI 功能开关</div>
+            <div class="settings-desc">选择启用的 AI 功能</div>
+          </div>
+          <div class="flex gap-3 flex-wrap">
+            <label class="flex items-center gap-1 text-sm"><input type="checkbox" id="settings-ai-inspiration" onchange="saveSettings()"> 🖋 激励语</label>
+            <label class="flex items-center gap-1 text-sm"><input type="checkbox" id="settings-ai-poetry" onchange="saveSettings()"> 📜 诗词</label>
+            <label class="flex items-center gap-1 text-sm"><input type="checkbox" id="settings-ai-english" onchange="saveSettings()"> 🌍 英文</label>
+            <label class="flex items-center gap-1 text-sm"><input type="checkbox" id="settings-ai-image" onchange="saveSettings()"> 🎨 插画</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Theme Settings -->
+      <div class="card p-4 sm:p-6 animate-fade-in-up" style="animation-delay:0.2s;">
+        <div class="settings-section-title">🎨 主题</div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">深色模式</div>
+            <div class="settings-desc">夜间书写更护眼</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="settings-dark-mode" onchange="toggleDarkMode()">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">自动保存间隔</div>
+            <div class="settings-desc">多少秒无操作后自动保存</div>
+          </div>
+          <select id="settings-autosave" class="select" style="width:auto;" onchange="saveSettings()">
+            <option value="15">15 秒</option>
+            <option value="30" selected>30 秒</option>
+            <option value="60">60 秒</option>
+            <option value="0">关闭自动保存</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- About -->
+      <div class="card p-4 sm:p-6 animate-fade-in-up" style="animation-delay:0.25s; text-align:center;">
+        <div style="font-size:2rem; margin-bottom:8px;">🌿</div>
+        <div style="font-weight:700; font-size:1rem;">Giannis · 拾光录 v1.0</div>
+        <div style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">"未来可期，过去可忆"</div>
+        <div style="font-size:0.8rem; color:var(--text-muted); margin-top:12px;">献给 Giannis，愿每次翻开都被温暖拥抱 ❤️</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Footer -->
+<footer style="text-align:center; padding:20px; font-size:0.8rem; color:var(--text-muted); border-top:1px solid var(--border-light);">
+  🌿 未来可期，过去可忆 &nbsp;·&nbsp; Giannis · 拾光录
+</footer>
+<script>
+// ============================================================
+// Giannis · 拾光录 — Complete Application JavaScript
+// ============================================================
+
+/* ============================================================
+   1. GLOBAL STATE & CONFIG
+   ============================================================ */
+const APP = {
+  version: '1.0.0',
+  currentPage: 'daily',
+  currentDate: '',
+  currentMonth: 0,
+  currentYear: 0,
+  galleryOffset: 0,
+  dailyData: null,
+  weeklyData: null,
+  autoSaveTimer: null,
+  settings: {
+    ai: {
+      enabled: false,
+      apiUrl: 'https://api.deepseek.com',
+      apiKey: '',
+      model: 'deepseek-chat',
+      features: { inspiration: true, poetry: true, english: true, image: false }
+    },
+    bailian: { apiKey: '' },
+    storage: { path: '' },
+    theme: { dark: false },
+    autosave: 30
+  },
+  diaryIndex: [],          // [{date, fileName, label, preview, updatedAt}]
+  weeklyIndex: [],         // [{weekKey, fileName, label, completed}]
+  rootDirHandle: null,     // File System Access API handle
+  md: null                 // Markdown-it instance
+};
+
+const DAILY_SECTIONS = [
+  { id: 'happy',     icon: '😊',  title: '今天开心的事情',       placeholder: '今天有什么让你嘴角上扬的事？' },
+  { id: 'knowledge', icon: '📚',  title: '收获的新知识',         placeholder: '今天学到了什么新东西？' },
+  { id: 'music',     icon: '🎵',  title: '今天喜欢听的歌',       placeholder: '今天单曲循环了哪首歌？' },
+  { id: 'gratitude', icon: '🌟',  title: '今日小确幸 / 感恩',    placeholder: '今天值得感恩的小事...' },
+  { id: 'thoughts',  icon: '💭',  title: '今日感想与随笔',       placeholder: '随便写点什么吧，未来的你会想知道的～' },
+  { id: 'tomorrow',  icon: '🔮',  title: '明天的小目标',         placeholder: '明天想完成的一件事...' }
+];
+
+const WEEKLY_SECTIONS = [
+  { id: 'highlights',  icon: '🏆',  title: '本周高光时刻',       placeholder: '这周最开心/最骄傲的 3 件事是？' },
+  { id: 'lesson',      icon: '💡',  title: '本周最重要的一课',   placeholder: '写下一个深刻的感悟或收获' },
+  { id: 'improvement', icon: '🌱',  title: '想做得更好的事',     placeholder: '有哪些事希望自己做得更好？' },
+  { id: 'focus',       icon: '🎯',  title: '下周 Focus',         placeholder: '下周的 1-3 个重点目标' },
+  { id: 'letter',      icon: '📮',  title: '写给自己的一句话',   placeholder: '一周的注脚，给未来自己的话...' }
+];
+
+const WEEKDAY_NAMES = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+const MONTH_NAMES = ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+
+// ============================================================
+// 2. UTILITY FUNCTIONS
+// ============================================================
+
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+function formatDateDisplay(dateStr) {
+  const [y,m,d] = dateStr.split('-').map(Number);
+  const dt = new Date(y, m-1, d);
+  const wd = WEEKDAY_NAMES[dt.getDay()];
+  return `${y}年${m}月${d}日 ${wd}`;
+}
+
+function getWeekNumber(dateStr) {
+  const [y,m,d] = dateStr.split('-').map(Number);
+  const dt = new Date(y, m-1, d);
+  const start = new Date(dt.getFullYear(), 0, 1);
+  const diff = dt - start + (start.getTimezoneOffset() - dt.getTimezoneOffset()) * 60000;
+  return Math.ceil(((diff + 86400000) / 86400000 + start.getDay() + 1) / 7);
+}
+
+function getWeekRange(dateStr) {
+  const [y,m,d] = dateStr.split('-').map(Number);
+  const dt = new Date(y, m-1, d);
+  const day = dt.getDay();
+  const diff = day === 0 ? -6 : 1 - day;
+  const mon = new Date(dt);
+  mon.setDate(dt.getDate() + diff);
+  const sun = new Date(mon);
+  sun.setDate(mon.getDate() + 6);
+  const fmt = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  return { start: fmt(mon), end: fmt(sun), weekNum: getWeekNumber(dateStr) };
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function truncate(str, len=40) {
+  if (!str) return '';
+  return str.length > len ? str.substring(0, len) + '...' : str;
+}
+
+function countWords(str) {
+  if (!str) return 0;
+  return str.replace(/\s/g, '').length;
+}
+
+function debounce(fn, ms) {
+  let timer;
+  return function(...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), ms);
+  };
+}
+
+// ============================================================
+// 3. TOAST & MODAL & CONFETTI
+// ============================================================
+
+function showToast(message, icon='💫', duration=2500) {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = `<span class="toast-icon">${icon}</span><span>${message}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.classList.add('out');
+    setTimeout(() => toast.remove(), 300);
+  }, duration);
+}
+
+function showModal(title, bodyHTML, footerHTML='') {
+  const container = document.getElementById('modal-container');
+  container.innerHTML = `
+    <div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+      <div class="modal-content">
+        <div class="modal-title">${title}</div>
+        <div class="modal-body">${bodyHTML}</div>
+        ${footerHTML ? `<div class="modal-footer">${footerHTML}</div>` : ''}
+      </div>
+    </div>`;
+}
+
+function closeModal() {
+  document.getElementById('modal-container').innerHTML = '';
+}
+
+function showConfetti() {
+  const container = document.getElementById('confetti-container');
+  container.style.display = 'block';
+  const colors = ['#E8A87C','#F4C2C2','#D4A574','#A8D5BA','#FDF0D5','#C4A8E0'];
+  for (let i = 0; i < 60; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.style.left = Math.random() * 100 + '%';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.width = (6 + Math.random() * 8) + 'px';
+    el.style.height = (6 + Math.random() * 8) + 'px';
+    el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    el.style.animationDuration = (2 + Math.random() * 3) + 's';
+    el.style.animationDelay = Math.random() * 2 + 's';
+    container.appendChild(el);
+  }
+  setTimeout(() => { container.innerHTML = ''; container.style.display = 'none'; }, 5000);
+}
+// ============================================================
+// 4. STORAGE MANAGER
+// ============================================================
+
+const Storage = {
+  /* Initialize storage - check if folder is configured */
+  async init() {
+    const saved = localStorage.getItem('giannis_diary_settings');
+    if (saved) {
+      try {
+        APP.settings = JSON.parse(saved);
+      } catch(e) {}
+    }
+    // Load indexes
+    const idx = localStorage.getItem('giannis_diary_index');
+    if (idx) try { APP.diaryIndex = JSON.parse(idx); } catch(e) {}
+    const widx = localStorage.getItem('giannis_weekly_index');
+    if (widx) try { APP.weeklyIndex = JSON.parse(widx); } catch(e) {}
+    // Mobile auto-detect: skip folder picker, use localStorage
+    if (this.isMobile() && !APP.settings.storage.path) {
+      this.autoConfigureMobile();
+      return true;
+    }
+    return APP.settings.storage.path ? true : false;
+  },
+
+
+  /* Mobile detection */
+  isMobile() {
+    return /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) 
+      || (navigator.maxTouchPoints > 0 && window.innerWidth < 768);
+  },
+
+  /* Auto-configure for mobile (localStorage only) */
+  autoConfigureMobile() {
+    if (!APP.settings.storage) APP.settings.storage = {};
+    APP.settings.storage.path = 'localStorage (Mobile)';
+    APP.settings.storage.isMobile = true;
+    this.saveSettings();
+    showToast('📱 手机模式：数据将保存在本地存储中', '📱', 3000);
+    return true;
+  },
+
+  /* Select storage folder using File System Access API */
+  async selectFolder() {
+    try {
+      if (!window.showDirectoryPicker) {
+        showToast('你的浏览器不支持文件夹选择，请使用 Chrome/Edge', '😅', 4000);
+        return false;
+      }
+      APP.rootDirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+      APP.settings.storage.path = APP.rootDirHandle.name;
+      this.saveSettings();
+      // Create subdirectories
+      await this.ensureSubDirs();
+      showToast(`已选择文件夹：${APP.rootDirHandle.name}`, '📁');
+      // Rebuild index from files
+      await this.rebuildIndex();
+      return true;
+    } catch(e) {
+      if (e.name !== 'AbortError' && e.name !== 'SecurityError') {
+        showToast('选择文件夹失败: ' + e.message, '😅');
+      }
+      return false;
+    }
+  },
+
+  async ensureSubDirs() {
+    if (!APP.rootDirHandle) return;
+    for (const name of ['每日笔记', '每周复盘', 'assets']) {
+      try {
+        await APP.rootDirHandle.getDirectoryHandle(name, { create: true });
+      } catch(e) {}
+    }
+  },
+
+  async getDailyDir() {
+    if (!APP.rootDirHandle) return null;
+    try {
+      return await APP.rootDirHandle.getDirectoryHandle('每日笔记', { create: true });
+    } catch(e) { return null; }
+  },
+
+  async getWeeklyDir() {
+    if (!APP.rootDirHandle) return null;
+    try {
+      return await APP.rootDirHandle.getDirectoryHandle('每周复盘', { create: true });
+    } catch(e) { return null; }
+  },
+
+  async getAssetsDir() {
+    if (!APP.rootDirHandle) return null;
+    try {
+      return await APP.rootDirHandle.getDirectoryHandle('assets', { create: true });
+    } catch(e) { return null; }
+  },
+
+  /* Save daily entry as markdown file */
+  async saveDaily(entry) {
+    const dir = await this.getDailyDir();
+    if (!dir) return this.fallbackSaveDaily(entry);
+    const label = entry.label || '';
+    const customNote = entry.customLabel || '';
+    const suffix = [];
+    if (label) suffix.push(label);
+    if (customNote) suffix.push(customNote);
+    const suffixStr = suffix.length > 0 ? '_' + suffix.join('_') + '！！！' : '';
+    const fileName = `${entry.date}${suffixStr}.md`;
+    const content = this.dailyToMarkdown(entry);
+    try {
+      const fh = await dir.getFileHandle(fileName, { create: true });
+      const w = await fh.createWritable();
+      await w.write(content);
+      await w.close();
+      // Update index
+      const existing = APP.diaryIndex.findIndex(i => i.date === entry.date);
+      const idxItem = {
+        date: entry.date,
+        fileName,
+        label: entry.label || '',
+        customLabel: entry.customLabel || '',
+        preview: truncate((entry.sections?.happy || '') + ' ' + (entry.sections?.thoughts || ''), 60),
+        updatedAt: new Date().toISOString(),
+        wordCount: countWords(Object.values(entry.sections).join(' '))
+      };
+      if (existing >= 0) APP.diaryIndex[existing] = idxItem;
+      else APP.diaryIndex.push(idxItem);
+      this.saveIndex();
+      showToast('✓ 已保存', '💾');
+      return true;
+    } catch(e) {
+      showToast('保存失败: ' + e.message, '😅');
+      return false;
+    }
+  },
+
+  /* Fallback: save to localStorage when File System API unavailable */
+  fallbackSaveDaily(entry) {
+    const label = entry.label || '';
+    const customNote = entry.customLabel || '';
+    const suffix = [];
+    if (label) suffix.push(label);
+    if (customNote) suffix.push(customNote);
+    const suffixStr = suffix.length > 0 ? '_' + suffix.join('_') + '！！！' : '';
+    const fileName = `${entry.date}${suffixStr}.md`;
+    const content = this.dailyToMarkdown(entry);
+    // Store in localStorage
+    const allEntries = JSON.parse(localStorage.getItem('giannis_fallback_daily') || '{}');
+    allEntries[entry.date] = { fileName, content, entry };
+    localStorage.setItem('giannis_fallback_daily', JSON.stringify(allEntries));
+    // Update index
+    const existing = APP.diaryIndex.findIndex(i => i.date === entry.date);
+    const idxItem = {
+      date: entry.date, fileName, label: entry.label || '',
+      customLabel: entry.customLabel || '',
+      preview: truncate((entry.sections?.happy || '') + ' ' + (entry.sections?.thoughts || ''), 60),
+      updatedAt: new Date().toISOString(),
+      wordCount: countWords(Object.values(entry.sections).join(' ')),
+      _fallback: true
+    };
+    if (existing >= 0) APP.diaryIndex[existing] = idxItem;
+    else APP.diaryIndex.push(idxItem);
+    this.saveIndex();
+    showToast('✓ 已保存（本地存储）', '💾');
+    return true;
+  },
+
+  /* Load daily entry */
+  async loadDaily(date) {
+    // Try File System first
+    const dir = await this.getDailyDir();
+    if (dir) {
+      try {
+        // List files and find matching date
+        for await (const [name] of dir.entries()) {
+          if (name.startsWith(date)) {
+            const fh = await dir.getFileHandle(name);
+            const file = await fh.getFile();
+            const content = await file.text();
+            return this.parseDailyMarkdown(content, date, name);
+          }
+        }
+      } catch(e) {}
+    }
+    // Fallback to localStorage
+    const allEntries = JSON.parse(localStorage.getItem('giannis_fallback_daily') || '{}');
+    if (allEntries[date]) {
+      return allEntries[date].entry;
+    }
+    // Return empty entry
+    return this.createEmptyDaily(date);
+  },
+
+  createEmptyDaily(date) {
+    return {
+      date,
+      label: '',
+      customLabel: '',
+      sections: { happy: '', knowledge: '', music: '', gratitude: '', thoughts: '', tomorrow: '' },
+      aiContent: '',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+  },
+
+  dailyToMarkdown(entry) {
+    const dateDisplay = formatDateDisplay(entry.date);
+    let md = `# ☀️ ${dateDisplay}\n\n`;
+    if (entry.label || entry.customLabel) {
+      const tags = [entry.label, entry.customLabel].filter(Boolean).join(' · ');
+      md += `> 📌 ${tags}\n\n---\n\n`;
+    }
+    for (const sec of DAILY_SECTIONS) {
+      const content = (entry.sections[sec.id] || '').trim();
+      md += `## ${sec.icon} ${sec.title}\n${content || '*(未记录)*'}\n\n`;
+    }
+    if (entry.aiContent) {
+      md += `---\n\n*✨ AI 加油站*\n> ${entry.aiContent}\n\n`;
+    }
+    md += `---\n\n*记录于 ${new Date().toLocaleString('zh-CN')}*\n`;
+    return md;
+  },
+
+  parseDailyMarkdown(content, date, fileName) {
+    const entry = this.createEmptyDaily(date);
+    // Parse label from filename
+    const match = fileName.match(/_([^_]+)！！！/);
+    if (match) {
+      const tag = match[1];
+      if (tag.includes('🎂') || tag.includes('生日')) entry.label = '🎂 生日';
+      else if (tag.includes('⭐') || tag.includes('重要')) entry.label = '⭐ 重要的一天';
+      else if (tag.includes('🎉') || tag.includes('纪念')) entry.label = '🎉 纪念日';
+      else entry.customLabel = tag;
+    }
+    // Parse sections from markdown
+    for (const sec of DAILY_SECTIONS) {
+      const re = new RegExp(`## ${escapeRegex(sec.icon)} ${escapeRegex(sec.title)}\\n([\\s\\S]*?)(?=\\n## |\\n---|$)`);
+      const m = content.match(re);
+      if (m) entry.sections[sec.id] = m[1].trim().replace(/^\*\(未记录\)\*$/, '');
+    }
+    // Parse AI content
+    const aiMatch = content.match(/\*✨ AI 加油站\*\\n> ([\s\S]*?)(?=\n---|\n\*记录|$)/);
+    if (aiMatch) entry.aiContent = aiMatch[1].trim();
+    return entry;
+  },
+
+  /* Weekly Review */
+  async saveWeekly(review) {
+    const dir = await this.getWeeklyDir();
+    const weekKey = `${review.year}-第${review.weekNumber}周`;
+    const label = review.label ? `_${review.label}！！！` : '';
+    const fileName = `${weekKey}-复盘${label}.md`;
+    let md = `# 🌿 WEEKLY REVIEW · 第${review.weekNumber}周\n\n`;
+    md += `> 📅 ${review.dateRange.start} ~ ${review.dateRange.end}\n\n---\n\n`;
+    md += `## 📋 本周日记\n`;
+    for (const d of review.dailyEntries || []) {
+      const found = APP.diaryIndex.find(i => i.date === d);
+      md += `- ${formatDateDisplay(d)} ${found ? '✓' : '—'}\n`;
+    }
+    md += '\n';
+    for (const sec of WEEKLY_SECTIONS) {
+      const content = (review.sections[sec.id] || '').trim();
+      md += `## ${sec.icon} ${sec.title}\n${content || '*(未填写)*'}\n\n`;
+    }
+    md += `---\n\n*复盘于 ${new Date().toLocaleString('zh-CN')}*\n`;
+
+    if (dir) {
+      try {
+        const fh = await dir.getFileHandle(fileName, { create: true });
+        const w = await fh.createWritable();
+        await w.write(md);
+        await w.close();
+      } catch(e) {
+        showToast('保存周复盘失败', '😅');
+        return false;
+      }
+    } else {
+      const allWeekly = JSON.parse(localStorage.getItem('giannis_fallback_weekly') || '{}');
+      allWeekly[weekKey] = { fileName, content: md, review };
+      localStorage.setItem('giannis_fallback_weekly', JSON.stringify(allWeekly));
+    }
+    // Update weekly index
+    const existing = APP.weeklyIndex.findIndex(w => w.weekKey === weekKey);
+    const item = { weekKey, fileName, label: review.label || '', completed: true, updatedAt: new Date().toISOString() };
+    if (existing >= 0) APP.weeklyIndex[existing] = item;
+    else APP.weeklyIndex.push(item);
+    localStorage.setItem('giannis_weekly_index', JSON.stringify(APP.weeklyIndex));
+    showToast('✓ 周复盘已保存', '🌿');
+    showConfetti();
+    return true;
+  },
+
+  async loadWeekly(weekKey) {
+    const dir = await this.getWeeklyDir();
+    if (dir) {
+      try {
+        for await (const [name] of dir.entries()) {
+          if (name.startsWith(weekKey)) {
+            const fh = await dir.getFileHandle(name);
+            const file = await fh.getFile();
+            const content = await file.text();
+            const review = this.createEmptyWeekly(weekKey);
+            for (const sec of WEEKLY_SECTIONS) {
+              const re = new RegExp(`## ${escapeRegex(sec.icon)} ${escapeRegex(sec.title)}\\n([\\s\\S]*?)(?=\\n## |\\n---|$)`);
+              const m = content.match(re);
+              if (m) review.sections[sec.id] = m[1].trim().replace(/^\*\(未填写\)\*$/, '');
+            }
+            review.completed = true;
+            return review;
+          }
+        }
+      } catch(e) {}
+    }
+    const allWeekly = JSON.parse(localStorage.getItem('giannis_fallback_weekly') || '{}');
+    if (allWeekly[weekKey]) return allWeekly[weekKey].review;
+    return this.createEmptyWeekly(weekKey);
+  },
+
+  createEmptyWeekly(weekKey) {
+    // Parse weekKey to get the actual year and week number
+    let year = new Date().getFullYear();
+    let weekNum = 0;
+    if (weekKey) {
+      const match = weekKey.match(/(\d+)-第(\d+)周/);
+      if (match) {
+        year = parseInt(match[1]);
+        weekNum = parseInt(match[2]);
+      }
+    }
+    // Calculate the Monday of the given week
+    const firstJan = new Date(year, 0, 1);
+    const daysOffset = (weekNum - 1) * 7 - (firstJan.getDay() === 0 ? 6 : firstJan.getDay() - 1);
+    const mon = new Date(year, 0, 1 + daysOffset);
+    const sun = new Date(mon);
+    sun.setDate(mon.getDate() + 6);
+    const fmt = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const range = { start: fmt(mon), end: fmt(sun), weekNum };
+    return {
+      weekNumber: range.weekNum,
+      year: year,
+      dateRange: { start: range.start, end: range.end },
+      dailyEntries: [],
+      sections: { highlights: '', lesson: '', improvement: '', focus: '', letter: '' },
+      label: '',
+      completed: false,
+      aiGenerated: false,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+  },
+
+  /* Rebuild index from files */
+  async rebuildIndex() {
+    APP.diaryIndex = [];
+    APP.weeklyIndex = [];
+    const dailyDir = await this.getDailyDir();
+    if (dailyDir) {
+      for await (const [name] of dailyDir.entries()) {
+        if (name.endsWith('.md')) {
+          const date = name.substring(0, 10);
+          const hasLabel = name.includes('！！！');
+          let label = '', customLabel = '';
+          if (hasLabel) {
+            const tagMatch = name.match(/_([^_]+)！！！/);
+            if (tagMatch) {
+              const tag = tagMatch[1];
+              if (tag.includes('🎂') || tag.includes('生日')) label = '🎂 生日';
+              else if (tag.includes('⭐') || tag.includes('重要')) label = '⭐ 重要的一天';
+              else if (tag.includes('🎉') || tag.includes('纪念')) label = '🎉 纪念日';
+              else customLabel = tag;
+            }
+          }
+          APP.diaryIndex.push({ date, fileName: name, label, customLabel, preview: '', updatedAt: '' });
+        }
+      }
+    }
+    // Also merge from fallback
+    const fallback = JSON.parse(localStorage.getItem('giannis_fallback_daily') || '{}');
+    for (const [date, data] of Object.entries(fallback)) {
+      if (!APP.diaryIndex.find(i => i.date === date)) {
+        APP.diaryIndex.push({ date, fileName: data.fileName, label: data.entry?.label || '', customLabel: data.entry?.customLabel || '', preview: '', updatedAt: '', _fallback: true });
+      }
+    }
+    APP.diaryIndex.sort((a,b) => b.date.localeCompare(a.date));
+    this.saveIndex();
+    // Weekly index
+    const weeklyFallback = JSON.parse(localStorage.getItem('giannis_fallback_weekly') || '{}');
+    for (const [key, data] of Object.entries(weeklyFallback)) {
+      APP.weeklyIndex.push({ weekKey: key, fileName: data.fileName, label: '', completed: true });
+    }
+    const savedWI = localStorage.getItem('giannis_weekly_index');
+    if (savedWI) {
+      try {
+        const parsedWI = JSON.parse(savedWI);
+        for (const item of parsedWI) {
+          if (!APP.weeklyIndex.find(w => w.weekKey === item.weekKey)) {
+            APP.weeklyIndex.push(item);
+          }
+        }
+      } catch(e) {}
+    }
+    APP.weeklyIndex.sort((a,b) => b.weekKey.localeCompare(a.weekKey));
+    this.saveIndex();
+  },
+
+  saveIndex() {
+    try {
+      localStorage.setItem('giannis_diary_index', JSON.stringify(APP.diaryIndex));
+    } catch(e) {
+      console.error('保存索引失败:', e);
+    }
+  },
+
+  saveSettings() {
+    try {
+      localStorage.setItem('giannis_diary_settings', JSON.stringify(APP.settings));
+    } catch(e) {
+      console.error('保存设置失败:', e);
+    }
+  },
+
+  /* Get diary entries for a date range */
+  getEntriesInRange(startDate, endDate) {
+    return APP.diaryIndex.filter(i => i.date >= startDate && i.date <= endDate).sort((a,b) => a.date.localeCompare(b.date));
+  },
+
+  /* Get recent entries */
+  getRecentEntries(limit = 30, offset = 0) {
+    return APP.diaryIndex.slice(offset, offset + limit);
+  }
+};
+
+function escapeRegex(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+// ============================================================
+// 5. AI SERVICE (DeepSeek + Alibaba Bailian)
+// ============================================================
+
+const AIService = {
+  async call(messages, options = {}) {
+    const settings = APP.settings;
+    if (!settings.ai.enabled || !settings.ai.apiKey) {
+      throw new Error('AI 服务未配置，请先在设置中填写 API Key');
+    }
+    const url = (settings.ai.apiUrl || 'https://api.deepseek.com').replace(/\/+$/, '') + '/chat/completions';
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + settings.ai.apiKey
+      },
+      body: JSON.stringify({
+        model: options.model || settings.ai.model || 'deepseek-chat',
+        messages,
+        temperature: options.temperature || 0.8,
+        max_tokens: options.maxTokens || 800,
+        stream: false
+      })
+    });
+    if (!response.ok) {
+      const err = await response.text().catch(() => '');
+      throw new Error(`AI 请求失败 (${response.status}): ${err}`);
+    }
+    const data = await response.json();
+    return data.choices?.[0]?.message?.content || '';
+  },
+
+  /* Generate inspiration based on daily content */
+  async generateInspiration(content) {
+    const prompt = `根据以下日记内容，生成一句简短温暖、有力量的鼓励话语（50字以内），语气像朋友一样亲切。\n\n日记内容：${content || '今天是很普通但美好的一天'}`;
+    return this.call([
+      { role: 'system', content: '你是一个温暖的朋友。生成一句简短的鼓励话语。不超过50字。' },
+      { role: 'user', content: prompt }
+    ], { temperature: 0.9, maxTokens: 200 });
+  },
+
+  /* Generate poetry */
+  async generatePoetry(content) {
+    const now = new Date();
+    const season = ['春','夏','秋','冬'][Math.floor((now.getMonth() % 12) / 3)];
+    const prompt = `根据以下信息，创作一首简短的古典风格诗词（28字以内），要优美有意境。\n季节：${season}\n心情/内容：${content || '平静而美好'}`;
+    return this.call([
+      { role: 'system', content: '你是一位诗人。创作简短的古典风格诗词，不超过28字。' },
+      { role: 'user', content: prompt }
+    ], { temperature: 0.9, maxTokens: 200 });
+  },
+
+  /* Generate English quote */
+  async generateEnglish(content) {
+    const prompt = `根据以下内容，生成一句优美的英文句子，附带中文翻译。英文要有文学感。\n\n背景：${content || '普通而美好的一天'}`;
+    return this.call([
+      { role: 'system', content: '你是一位双语作家。生成一句优美的英文句子并附带中文翻译。' },
+      { role: 'user', content: prompt }
+    ], { temperature: 0.9, maxTokens: 300 });
+  },
+
+  /* Generate weekly review assist */
+  async generateWeeklyReview(diaryContents, weekRange) {
+    const diaryText = diaryContents.map((d, i) =>
+      `【${d.date}】${Object.values(d.sections || {}).filter(Boolean).join('\n')}`
+    ).join('\n\n');
+    const prompt = `以下是我第${weekRange.weekNum}周（${weekRange.start} ~ ${weekRange.end}）的日记内容，请帮我写一份温暖的每周复盘草稿。\n\n请分别填充：\n1. 本周高光时刻（3件事）\n2. 本周最重要的一课\n3. 想做得更好的事\n4. 下周Focus（1-3个重点目标）\n5. 写给自己的一句话\n\n日记内容：\n${diaryText || '（本周暂无详细记录）'}`;
+    return this.call([
+      { role: 'system', content: '你是一位温柔的生活教练。根据用户一周的日记，生成一份温暖的周复盘草稿。语气像朋友一样亲切。注意：每个部分请用【】标记标题，内容简洁温暖。' },
+      { role: 'user', content: prompt }
+    ], { temperature: 0.8, maxTokens: 1500 });
+  },
+
+  /* Generate image via Alibaba Bailian (placeholder - actual API varies) */
+  async generateImage(prompt) {
+    const apiKey = APP.settings.bailian.apiKey;
+    if (!apiKey) throw new Error('请先在设置中配置阿里百炼 API Key');
+    // Alibaba Bailian / DashScope text-to-image API
+    const response = await fetch('https://dashscope.aliyuncs.com/api/v1/services/aigc/text2image/image-synthesis', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + apiKey,
+        'X-DashScope-Async': 'enable'
+      },
+      body: JSON.stringify({
+        model: 'wanx2.1-t2i-turbo',
+        input: { prompt: '温馨治愈插画风格, 水彩, ' + prompt },
+        parameters: { size: '1024*1024', n: 1 }
+      })
+    });
+    if (!response.ok) throw new Error('图片生成请求失败');
+    const data = await response.json();
+    return data.output?.results?.[0]?.image_url || data.output?.task_id || null;
+  }
+};
+// ============================================================
+// 6. ROUTER
+// ============================================================
+
+function navigate(page) {
+  APP.currentPage = page;
+  // Hide all pages
+  document.querySelectorAll('.page-content').forEach(el => el.style.display = 'none');
+  // Update nav (both desktop and bottom nav)
+  document.querySelectorAll('.nav-item, .bottom-nav-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.route === page);
+  });
+  // Show target page
+  const target = document.getElementById('page-' + page);
+  if (target) {
+    target.style.display = 'block';
+    target.classList.remove('page-enter');
+    void target.offsetWidth;
+    target.classList.add('page-enter');
+  }
+  // Update hash
+  window.location.hash = '#/' + page;
+  // Load page content
+  switch(page) {
+    case 'daily': loadDailyPage(); break;
+    case 'weekly': loadWeeklyPage(); break;
+    case 'gallery': loadGalleryPage(); break;
+    case 'stats': loadStatsPage(); break;
+    case 'settings': loadSettingsPage(); break;
+  }
+  // Check for weekly reminder
+  if (page === 'daily') checkWeeklyReminder();
+}
+
+// ============================================================
+// 7. DAILY JOURNAL PAGE
+// ============================================================
+
+async function loadDailyPage() {
+  const date = APP.currentDate || todayStr();
+  APP.currentDate = date;
+  // Set date picker
+  document.getElementById('daily-date-picker').value = date;
+  // Update date display
+  document.getElementById('daily-date-display').textContent = '☀️ ' + formatDateDisplay(date);
+  const isToday = date === todayStr();
+  document.getElementById('daily-date-sub').textContent = isToday ? '记录属于今天的故事' : '✍️ 正在编辑过去的回忆';
+
+  // Load entry
+  APP.dailyData = await Storage.loadDaily(date);
+  const entry = APP.dailyData;
+
+  // Set label
+  const labelSelect = document.getElementById('daily-label');
+  const customInput = document.getElementById('daily-custom-label');
+  if (entry.label) {
+    labelSelect.value = entry.label;
+    customInput.style.display = 'none';
+  } else if (entry.customLabel) {
+    labelSelect.value = '✍️ 自定义';
+    customInput.style.display = 'inline-block';
+    customInput.value = entry.customLabel;
+  } else {
+    labelSelect.value = '';
+    customInput.style.display = 'none';
+    customInput.value = '';
+  }
+
+  // Render sections
+  renderDailySections(entry);
+  updateDailyWordCount();
+  document.getElementById('daily-preview').style.display = 'none';
+}
+
+function renderDailySections(entry) {
+  const container = document.getElementById('daily-sections');
+  container.innerHTML = '';
+  DAILY_SECTIONS.forEach((sec, idx) => {
+    const content = entry.sections[sec.id] || '';
+    const isHappy = sec.id === 'happy' || sec.id === 'thoughts';
+    const expanded = (content.length > 0 || isHappy) ? 'true' : 'false';
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.style.animationDelay = (idx * 0.05) + 's';
+    div.innerHTML = `
+      <div class="card-header" onclick="toggleSection(this)">
+        <span class="icon">${sec.icon}</span>
+        <span class="title">${sec.title}</span>
+        <span class="arrow ${expanded==='true'?'open':''}">▾</span>
+      </div>
+      <div class="card-body ${expanded!=='true'?'collapsed':''}" data-section="${sec.id}" style="max-height:${expanded==='true'?'400px':'0'};">
+        <textarea placeholder="${sec.placeholder}" oninput="onSectionInput('${sec.id}', this.value)">${content}</textarea>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.arrow');
+  const isCollapsed = body.classList.contains('collapsed');
+  body.classList.toggle('collapsed');
+  arrow.classList.toggle('open');
+  if (isCollapsed) {
+    body.style.maxHeight = body.scrollHeight + 'px';
+    setTimeout(() => body.style.maxHeight = 'none', 350);
+  } else {
+    body.style.maxHeight = '0';
+  }
+}
+
+function onSectionInput(id, value) {
+  if (!APP.dailyData) return;
+  APP.dailyData.sections[id] = value;
+  updateDailyWordCount();
+  // Auto save debounce
+  clearTimeout(APP.autoSaveTimer);
+  const interval = parseInt(APP.settings.autosave) || 30;
+  if (interval > 0) {
+    APP.autoSaveTimer = setTimeout(() => {
+      saveDailyEntry(true);
+    }, interval * 1000);
+  }
+}
+
+function updateDailyWordCount() {
+  const total = APP.dailyData ? countWords(Object.values(APP.dailyData.sections).join(' ')) : 0;
+  document.getElementById('daily-word-count').textContent = total ? `✍️ ${total} 字` : '';
+}
+
+function onDailyDateChange() {
+  const newDate = document.getElementById('daily-date-picker').value;
+  if (newDate) {
+    APP.currentDate = newDate;
+    loadDailyPage();
+  }
+}
+
+function onDailyLabelChange() {
+  const val = document.getElementById('daily-label').value;
+  const customInput = document.getElementById('daily-custom-label');
+  if (val === '✍️ 自定义') {
+    customInput.style.display = 'inline-block';
+    customInput.value = APP.dailyData?.customLabel || '';
+  } else {
+    customInput.style.display = 'none';
+    if (APP.dailyData) APP.dailyData.customLabel = '';
+    if (APP.dailyData) APP.dailyData.label = val;
+  }
+}
+
+function onDailyLabelInput() {
+  if (APP.dailyData) APP.dailyData.customLabel = document.getElementById('daily-custom-label').value;
+}
+
+async function saveDailyEntry(silent = false) {
+  if (!APP.dailyData) return;
+  const labelSelect = document.getElementById('daily-label');
+  APP.dailyData.label = labelSelect.value === '✍️ 自定义' ? '' : labelSelect.value;
+  APP.dailyData.customLabel = document.getElementById('daily-custom-label').value;
+  APP.dailyData.updatedAt = new Date().toISOString();
+  await Storage.saveDaily(APP.dailyData);
+  if (!silent) showToast('💾 已保存', '✅');
+}
+
+function toggleDailyPreview() {
+  const preview = document.getElementById('daily-preview');
+  if (preview.style.display !== 'none') {
+    preview.style.display = 'none';
+    return;
+  }
+  if (!APP.md) APP.md = window.markdownit({ html: false, breaks: true });
+  const md = Storage.dailyToMarkdown(APP.dailyData);
+  preview.innerHTML = APP.md.render(md);
+  preview.style.display = 'block';
+}
+
+/* AI Station */
+function openAIStation() {
+  const settings = APP.settings;
+  const enabled = settings.ai?.enabled;
+  const bailianKey = settings.bailian?.apiKey;
+
+  let optionsHTML = '';
+  if (settings.ai?.features?.inspiration !== false) {
+    optionsHTML += `<button class="btn btn-sm btn-secondary ai-option" onclick="aiGenerate('inspiration')" style="width:100%; justify-content:flex-start; padding:12px 16px; border-radius:12px;">
+      🖋 一句激励语 <span style="color:var(--text-muted);font-weight:400;margin-left:4px;">根据今日内容生成温暖鼓励</span></button>`;
+  }
+  if (settings.ai?.features?.poetry !== false) {
+    optionsHTML += `<button class="btn btn-sm btn-secondary ai-option" onclick="aiGenerate('poetry')" style="width:100%; justify-content:flex-start; padding:12px 16px; border-radius:12px; margin-top:8px;">
+      📜 古诗词 <span style="color:var(--text-muted);font-weight:400;margin-left:4px;">匹配今日心情的季节诗词</span></button>`;
+  }
+  if (settings.ai?.features?.english !== false) {
+    optionsHTML += `<button class="btn btn-sm btn-secondary ai-option" onclick="aiGenerate('english')" style="width:100%; justify-content:flex-start; padding:12px 16px; border-radius:12px; margin-top:8px;">
+      🌍 英文金句 <span style="color:var(--text-muted);font-weight:400;margin-left:4px;">优美英文 + 中文翻译</span></button>`;
+  }
+  if (settings.ai?.features?.image !== false && bailianKey) {
+    optionsHTML += `<button class="btn btn-sm btn-secondary ai-option" onclick="aiGenerate('image')" style="width:100%; justify-content:flex-start; padding:12px 16px; border-radius:12px; margin-top:8px;">
+      🎨 生成插画 <span style="color:var(--text-muted);font-weight:400;margin-left:4px;">温馨风格小图</span></button>`;
+  }
+
+  if (!enabled) {
+    optionsHTML = '<p style="color:var(--text-muted);text-align:center;padding:20px 0;">请在设置中启用并配置 AI 服务 🤖</p>';
+  } else if (!optionsHTML) {
+    optionsHTML = '<p style="color:var(--text-muted);text-align:center;padding:20px 0;">所有 AI 功能已关闭，请在设置中开启</p>';
+  }
+
+  const footer = `<button class="btn btn-sm btn-ghost" onclick="closeModal()">关闭</button>`;
+  showModal('✨ AI 加油站', `<div style="display:flex;flex-direction:column;">${optionsHTML}</div>`, footer);
+}
+
+let aiGenerating = false;
+async function aiGenerate(type) {
+  if (aiGenerating) return;
+  aiGenerating = true;
+  closeModal();
+  showToast('🤖 AI 正在思考...', '✨', 60000);
+
+  try {
+    const content = Object.values(APP.dailyData?.sections || {}).filter(Boolean).join('，') || '今天是很美好的一天';
+    let result = '';
+
+    switch(type) {
+      case 'inspiration':
+        result = await AIService.generateInspiration(content);
+        break;
+      case 'poetry':
+        result = await AIService.generatePoetry(content);
+        break;
+      case 'english':
+        result = await AIService.generateEnglish(content);
+        break;
+      case 'image':
+        result = await AIService.generateImage(content);
+        break;
+    }
+
+    if (type === 'image' && result) {
+      APP.dailyData.aiContent = `🖼️ AI 生成插画\n![AI生成插画](${result})`;
+      showToast('🎨 插画已生成并保存', '✨');
+    } else if (result) {
+      APP.dailyData.aiContent = result;
+      showToast('✨ AI 内容已添加到日记', '🌟');
+    }
+    await saveDailyEntry(true);
+  } catch(e) {
+    showToast('🤖 ' + e.message, '😅', 4000);
+  }
+  aiGenerating = false;
+}
+
+/* Weekly Reminder Check */
+function checkWeeklyReminder() {
+  const now = new Date();
+  if (now.getDay() !== 0) return; // Only Sunday
+  const date = todayStr();
+  const range = getWeekRange(date);
+  const key = `${now.getFullYear()}-第${range.weekNum}周`;
+  const done = APP.weeklyIndex.find(w => w.weekKey === key);
+  if (done) return; // Already completed
+
+  // Check if already shown today
+  const reminderShown = localStorage.getItem('giannis_reminder_shown');
+  if (reminderShown === date) return;
+
+  setTimeout(() => {
+    showModal('🌿 嘿 Giannis，一周又过去了呢～',
+      `<div style="text-align:center; padding:10px 0;">
+        <div style="font-size:3rem; margin-bottom:12px;">🌿</div>
+        <p style="font-size:1.05rem; line-height:1.8; color:var(--text);">
+          要不要花 15 分钟，坐下来和自己聊聊天？<br>
+          看看这一周走过的路，然后继续向前走吧。
+        </p>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-top:12px;">
+          📅 ${range.start} ~ ${range.end}
+        </p>
+      </div>`,
+      `<button class="btn btn-primary" onclick="closeModal(); navigate('weekly');">📝 现在开始复盘</button>
+       <button class="btn btn-ghost" onclick="closeModal(); showToast('好的，晚点再来～', '🌿');">⏰ 稍后提醒</button>`
+    );
+    localStorage.setItem('giannis_reminder_shown', date);
+  }, 1500);
+}
+// ============================================================
+// 8. WEEKLY REVIEW PAGE
+// ============================================================
+
+async function loadWeeklyPage() {
+  const now = new Date();
+  const range = getWeekRange(todayStr());
+  const weekKey = `${now.getFullYear()}-第${range.weekNum}周`;
+
+  // Populate week selector
+  const selector = document.getElementById('weekly-selector');
+  selector.innerHTML = '';
+  // Add current week and past weeks
+  const weeks = [];
+  for (let i = 0; i < 12; i++) {
+    const d = new Date();
+    d.setDate(d.getDate() - d.getDay() - i * 7);
+    const r = getWeekRange(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'));
+    weeks.push({ key: `${d.getFullYear()}-第${r.weekNum}周`, range: r });
+  }
+  // Also show weeks with existing reviews
+  for (const w of APP.weeklyIndex) {
+    if (!weeks.find(x => x.key === w.weekKey)) {
+      weeks.push({ key: w.weekKey, range: null });
+    }
+  }
+  weeks.sort((a,b) => b.key.localeCompare(a.key));
+  const seen = new Set();
+  for (const w of weeks) {
+    if (seen.has(w.key)) continue;
+    seen.add(w.key);
+    const opt = document.createElement('option');
+    opt.value = w.key;
+    const label = w.range ? `${w.key}（${w.range.start} ~ ${w.range.end}）` : w.key;
+    opt.textContent = label;
+    selector.appendChild(opt);
+  }
+  selector.value = weekKey;
+
+  // Update date range header
+  document.getElementById('weekly-date-range').textContent =
+    `第${range.weekNum}周 · ${range.start} ~ ${range.end}`;
+
+  await loadWeeklyReview();
+}
+
+async function loadWeeklyReview() {
+  const weekKey = document.getElementById('weekly-selector').value;
+  if (!weekKey) return;
+  // Parse week key
+  const match = weekKey.match(/(\d+)-第(\d+)周/);
+  if (!match) return;
+  const year = parseInt(match[1]);
+  const weekNum = parseInt(match[2]);
+
+  // Find the actual date range
+  let range = { start: '', end: '', weekNum };
+  // Calculate from first day of the year
+  const firstJan = new Date(year, 0, 1);
+  const days = (weekNum - 1) * 7 - firstJan.getDay() + 1;
+  const mon = new Date(year, 0, days);
+  const sun = new Date(mon);
+  sun.setDate(mon.getDate() + 6);
+  const fmt = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  range = { start: fmt(mon), end: fmt(sun), weekNum };
+
+  document.getElementById('weekly-date-range').textContent =
+    `第${weekNum}周 · ${range.start} ~ ${range.end}`;
+
+  APP.weeklyData = {
+    weekNumber: weekNum,
+    year,
+    dateRange: range,
+    dailyEntries: [],
+    sections: { highlights: '', lesson: '', improvement: '', focus: '', letter: '' },
+    label: '',
+    completed: false
+  };
+
+  // Load existing review data
+  const existing = await Storage.loadWeekly(weekKey);
+  if (existing && existing.sections) {
+    APP.weeklyData.sections = existing.sections;
+    APP.weeklyData.completed = existing.completed || false;
+  }
+
+  // Get diary entries for this week
+  const entries = Storage.getEntriesInRange(range.start, range.end);
+  APP.weeklyData.dailyEntries = entries.map(e => e.date);
+
+  // Render diary list
+  const diaryList = document.getElementById('weekly-diary-items');
+  diaryList.innerHTML = '';
+  let dayPtr = new Date(mon);
+  for (let i = 0; i < 7; i++) {
+    const dateStr = fmt(dayPtr);
+    const found = entries.find(e => e.date === dateStr);
+    const isToday = dateStr === todayStr();
+    const dayName = WEEKDAY_NAMES[dayPtr.getDay()] || '';
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:3px 0;';
+    row.innerHTML = `
+      <span style="min-width:48px;font-size:0.82rem;color:var(--text-muted);">${dayName}</span>
+      <span style="min-width:80px;font-size:0.85rem;">${dateStr.substring(5)}</span>
+      ${found ? `<span style="color:var(--success);font-weight:600;">✓ ${found.label ? found.label : '已记录'}</span>
+        <button class="btn btn-sm btn-ghost" style="padding:2px 8px;font-size:0.75rem;" onclick="previewDiary('${dateStr}')">查看</button>`
+        : `<span style="color:var(--text-muted);font-size:0.85rem;">— 未记录</span>`}
+      ${isToday ? '<span style="font-size:0.75rem;color:var(--primary);font-weight:600;">今日</span>' : ''}`;
+    diaryList.appendChild(row);
+    dayPtr.setDate(dayPtr.getDate() + 1);
+  }
+
+  // Render weekly sections
+  renderWeeklySections(APP.weeklyData);
+  updateWeeklyStatus();
+}
+
+function renderWeeklySections(data) {
+  const container = document.getElementById('weekly-sections');
+  container.innerHTML = '';
+  WEEKLY_SECTIONS.forEach((sec, idx) => {
+    const content = data.sections[sec.id] || '';
+    const expanded = content.length > 0 || sec.id === 'letter';
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.style.animationDelay = (idx * 0.08) + 's';
+    div.innerHTML = `
+      <div class="card-header" onclick="toggleSection(this)">
+        <span class="icon">${sec.icon}</span>
+        <span class="title">${sec.title}</span>
+        <span class="arrow ${expanded?'open':''}">▾</span>
+      </div>
+      <div class="card-body ${expanded?'':'collapsed'}" data-section="weekly-${sec.id}" style="max-height:${expanded?'400px':'0'};">
+        <textarea class="review-textarea" placeholder="${sec.placeholder}" oninput="onWeeklyInput('${sec.id}', this.value)">${content}</textarea>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function onWeeklyInput(id, value) {
+  if (!APP.weeklyData) return;
+  APP.weeklyData.sections[id] = value;
+  updateWeeklyStatus();
+}
+
+function updateWeeklyStatus() {
+  const total = APP.weeklyData ? countWords(Object.values(APP.weeklyData.sections).join(' ')) : 0;
+  document.getElementById('weekly-status').textContent = total ? `✍️ 已写 ${total} 字` : '';
+}
+
+async function saveWeeklyReview() {
+  if (!APP.weeklyData) return;
+  APP.weeklyData.completed = true;
+  APP.weeklyData.updatedAt = new Date().toISOString();
+  await Storage.saveWeekly(APP.weeklyData);
+}
+
+async function aiAssistWeekly() {
+  const settings = APP.settings;
+  if (!settings.ai?.enabled || !settings.ai?.apiKey) {
+    showToast('请先在设置中配置 AI 服务', '🤖', 3000);
+    return;
+  }
+  showToast('🤖 AI 正在阅读你的一周...', '📖', 60000);
+  try {
+    const entries = [];
+    for (const date of APP.weeklyData.dailyEntries) {
+      const entry = await Storage.loadDaily(date);
+      if (entry) entries.push(entry);
+    }
+    const result = await AIService.generateWeeklyReview(entries, APP.weeklyData.dateRange);
+
+    // Parse result into sections
+    for (const sec of WEEKLY_SECTIONS) {
+      const re = new RegExp(`【${sec.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}】([\\s\\S]*?)(?=【|$)`);
+      // Try matching with icon
+      const re2 = new RegExp(`【${sec.icon}?\\s*${sec.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}】([\\s\\S]*?)(?=【|$)`);
+      const m = result.match(re) || result.match(re2);
+      if (m) {
+        APP.weeklyData.sections[sec.id] = m[1].trim();
+      }
+    }
+    // Fallback: if no sections parsed, put everything in the first section
+    if (!Object.values(APP.weeklyData.sections).some(Boolean)) {
+      APP.weeklyData.sections.highlights = result.substring(0, 500);
+    }
+    renderWeeklySections(APP.weeklyData);
+    showToast('✨ AI 已生成复盘草稿，你可以自由修改', '🌟');
+  } catch(e) {
+    showToast('🤖 ' + e.message, '😅', 4000);
+  }
+}
+
+function previewDiary(dateStr) {
+  const entry = APP.diaryIndex.find(i => i.date === dateStr);
+  if (!entry) return;
+  const label = entry.label || entry.customLabel || '';
+  const title = `${formatDateDisplay(dateStr)} ${label ? '· ' + label : ''}`;
+  if (!APP.md) APP.md = window.markdownit({ html: false, breaks: true });
+  showModal(title,
+    `<div class="md-preview" style="max-height:50vh;overflow-y:auto;">
+      <p style="color:var(--text-muted);font-size:0.85rem;">正在从文件中读取...</p>
+    </div>`,
+    `<button class="btn btn-sm btn-primary" onclick="closeModal(); APP.currentDate='${dateStr}'; navigate('daily');">📝 编辑</button>
+     <button class="btn btn-sm btn-ghost" onclick="closeModal()">关闭</button>`
+  );
+  // Load and display content
+  Storage.loadDaily(dateStr).then(data => {
+    if (!APP.md) APP.md = window.markdownit({ html: false, breaks: true });
+    const md = Storage.dailyToMarkdown(data);
+    const body = document.querySelector('.modal-body .md-preview');
+    if (body) body.innerHTML = APP.md.render(md);
+  });
+}
+// ============================================================
+// 9. GALLERY PAGE
+// ============================================================
+
+let galleryView = 'calendar';
+let galleryMonth = new Date().getMonth();
+let galleryYear = new Date().getFullYear();
+
+function loadGalleryPage() {
+  APP.galleryOffset = 0;
+  renderGalleryStats();
+  if (galleryView === 'calendar') renderCalendar();
+  else renderGalleryCards();
+}
+
+function setGalleryView(view) {
+  galleryView = view;
+  document.getElementById('gallery-view-calendar').className = `btn btn-sm ${view === 'calendar' ? 'btn-primary' : 'btn-secondary'}`;
+  document.getElementById('gallery-view-cards').className = `btn btn-sm ${view === 'cards' ? 'btn-primary' : 'btn-secondary'}`;
+  document.getElementById('gallery-calendar').style.display = view === 'calendar' ? 'block' : 'none';
+  document.getElementById('gallery-cards').style.display = view === 'cards' ? 'block' : 'none';
+  if (view === 'calendar') renderCalendar();
+  else renderGalleryCards();
+}
+
+/* Calendar View */
+function renderCalendar() {
+  const grid = document.getElementById('gallery-calendar-grid');
+  grid.innerHTML = '';
+
+  // Day headers
+  const dayNames = ['日', '一', '二', '三', '四', '五', '六'];
+  dayNames.forEach(d => {
+    const el = document.createElement('div');
+    el.style.cssText = 'font-size:0.8rem;color:var(--text-muted);padding:4px 0;font-weight:600;';
+    el.textContent = d;
+    grid.appendChild(el);
+  });
+
+  // Month label
+  document.getElementById('gallery-month-label').textContent =
+    `${galleryYear}年${MONTH_NAMES[galleryMonth]}`;
+
+  const firstDay = new Date(galleryYear, galleryMonth, 1).getDay();
+  const daysInMonth = new Date(galleryYear, galleryMonth + 1, 0).getDate();
+  const today = todayStr();
+
+  // Empty cells before first day
+  for (let i = 0; i < firstDay; i++) {
+    const el = document.createElement('div');
+    grid.appendChild(el);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = `${galleryYear}-${String(galleryMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const entry = APP.diaryIndex.find(i => i.date === dateStr);
+    const isToday = dateStr === today;
+    const isSpecial = entry && (entry.label || entry.customLabel);
+    const el = document.createElement('div');
+    el.className = 'calendar-day';
+    if (entry) el.classList.add('has-entry');
+    if (isSpecial) el.classList.add('special');
+    if (isToday) el.classList.add('today');
+    el.textContent = d;
+    if (entry) {
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      el.appendChild(dot);
+    }
+    if (isSpecial) {
+      const star = document.createElement('span');
+      star.className = 'star-icon';
+      star.textContent = '⭐';
+      el.appendChild(star);
+    }
+    el.onclick = () => previewDiary(dateStr);
+    grid.appendChild(el);
+  }
+}
+
+function changeMonth(delta) {
+  galleryMonth += delta;
+  if (galleryMonth > 11) { galleryMonth = 0; galleryYear++; }
+  if (galleryMonth < 0) { galleryMonth = 11; galleryYear--; }
+  renderCalendar();
+}
+
+/* Cards Timeline View */
+function renderGalleryCards() {
+  const grid = document.getElementById('gallery-cards-grid');
+  grid.innerHTML = '';
+  APP.galleryOffset = 0;
+  loadMoreGallery();
+}
+
+function loadMoreGallery() {
+  const grid = document.getElementById('gallery-cards-grid');
+  const limit = 12;
+  const entries = Storage.getRecentEntries(limit, APP.galleryOffset);
+
+  entries.forEach(entry => {
+    const dateDisplay = entry.date.substring(5);
+    const preview = entry.preview || '点击查看详情';
+    const isSpecial = entry.label || entry.customLabel;
+    const card = document.createElement('div');
+    card.className = 'gallery-card animate-fade-in-up';
+    card.style.animationDelay = '0s';
+    card.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span class="date">${dateDisplay}</span>
+        ${isSpecial ? '<span style="font-size:0.8rem;">⭐</span>' : ''}
+      </div>
+      <div class="preview">${preview}</div>
+      ${entry.label ? `<div class="tags"><span class="star-badge gold" style="font-size:0.7rem;">${entry.label}</span></div>` : ''}`;
+    card.onclick = () => {
+      APP.currentDate = entry.date;
+      navigate('daily');
+    };
+    grid.appendChild(card);
+  });
+
+  APP.galleryOffset += limit;
+  const remaining = APP.diaryIndex.length - APP.galleryOffset;
+  document.getElementById('gallery-load-more').style.display = remaining > 0 ? 'block' : 'none';
+}
+
+function renderGalleryStats() {
+  const totalDays = APP.diaryIndex.length;
+  // Calculate streak
+  let streak = 0;
+  const sorted = [...APP.diaryIndex].sort((a,b) => b.date.localeCompare(a.date));
+  const today = todayStr();
+  let checkDate = new Date();
+  for (let i = 0; i < 365; i++) {
+    const dStr = checkDate.getFullYear()+'-'+String(checkDate.getMonth()+1).padStart(2,'0')+'-'+String(checkDate.getDate()).padStart(2,'0');
+    if (sorted.find(e => e.date === dStr)) {
+      streak++;
+    } else if (dStr !== today) {
+      break;
+    }
+    checkDate.setDate(checkDate.getDate() - 1);
+  }
+
+  const totalWords = APP.diaryIndex.reduce((sum, e) => sum + (e.wordCount || 0), 0);
+  document.getElementById('gallery-stat-days').textContent = totalDays;
+  document.getElementById('gallery-stat-streak').textContent = streak;
+  document.getElementById('gallery-stat-words').textContent = totalWords.toLocaleString();
+
+  const streakDisplay = document.getElementById('gallery-streak');
+  if (streak > 0) {
+    streakDisplay.textContent = `🔥 连续 ${streak} 天`;
+  }
+}
+
+// ============================================================
+// 10. STATS PAGE
+// ============================================================
+
+function loadStatsPage() {
+  renderStatsCards();
+  renderHeatmap();
+  renderAchievements();
+}
+
+function renderStatsCards() {
+  const container = document.getElementById('stats-cards');
+  const totalDays = APP.diaryIndex.length;
+  // Calculate streak
+  let streak = 0;
+  const sorted = [...APP.diaryIndex].sort((a,b) => b.date.localeCompare(a.date));
+  const today = todayStr();
+  let checkDate = new Date();
+  for (let i = 0; i < 365; i++) {
+    const dStr = checkDate.getFullYear()+'-'+String(checkDate.getMonth()+1).padStart(2,'0')+'-'+String(checkDate.getDate()).padStart(2,'0');
+    if (sorted.find(e => e.date === dStr)) {
+      streak++;
+    } else if (dStr !== today) {
+      break;
+    }
+    checkDate.setDate(checkDate.getDate() - 1);
+  }
+
+  const totalWords = APP.diaryIndex.reduce((sum, e) => sum + (e.wordCount || 0), 0);
+  const weeklyReviews = APP.weeklyIndex.length;
+
+  // This month days
+  const now = new Date();
+  const monthStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  const monthDays = APP.diaryIndex.filter(e => e.date.startsWith(monthStr)).length;
+  const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+
+  const cards = [
+    { num: totalDays, label: '总记录天数', icon: '📝' },
+    { num: streak, label: '🔥 连续记录', icon: '' },
+    { num: totalWords.toLocaleString(), label: '总字数', icon: '✍️' },
+    { num: weeklyReviews, label: '完成复盘', icon: '🌿' }
+  ];
+
+  container.innerHTML = cards.map(c => `
+    <div class="stat-card" style="animation-delay:${0.05}s">
+      <div class="stat-number">${c.num}</div>
+      <div class="stat-label">${c.icon} ${c.label}</div>
+    </div>
+  `).join('');
+
+  // Month progress bar below
+  const progressHTML = `
+    <div class="card p-4 animate-fade-in-up" style="animation-delay:0.12s;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+        <span style="font-weight:600;font-size:0.9rem;">📅 ${now.getFullYear()}年${now.getMonth()+1}月进度</span>
+        <span style="font-size:0.85rem;color:var(--text-muted);">${monthDays}/${daysInMonth} 天</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-bar-fill" style="width:${(monthDays/daysInMonth*100).toFixed(1)}%"></div>
+      </div>
+    </div>`;
+
+  // Insert after stats cards
+  const existingProgress = document.querySelector('.month-progress-card');
+  if (existingProgress) existingProgress.remove();
+  const wrapper = document.createElement('div');
+  wrapper.className = 'month-progress-card';
+  wrapper.innerHTML = progressHTML;
+  container.parentNode.insertBefore(wrapper, container.nextSibling);
+}
+
+function renderHeatmap() {
+  const container = document.getElementById('stats-heatmap');
+  const now = new Date();
+  const months = [];
+  for (let i = 11; i >= 0; i--) {
+    const m = (now.getMonth() - i + 12) % 12;
+    const y = now.getFullYear() + (now.getMonth() - i < 0 ? -1 : 0) + (now.getMonth() - i >= 12 ? 1 : 0);
+    // simplified: just show recent 12 months with month names
+    if (i % 2 === 0) {
+      months.push({ label: MONTH_NAMES[m].substring(0,1), days: 0 });
+    } else {
+      months.push({ label: '', days: 0 });
+    }
+  }
+  container.innerHTML = months.map(m =>
+    `<div style="text-align:center;font-size:0.75rem;color:var(--text-muted);">${m.label}</div>`
+  ).join('');
+
+  // Simplified heatmap: one square per month with intensity
+  const heatmapData = [];
+  for (let i = 11; i >= 0; i--) {
+    const m = (now.getMonth() - i + 12) % 12;
+    const y = now.getFullYear() + (now.getMonth() - i < 0 ? -1 : 0);
+    const monthStr = `${y}-${String(m+1).padStart(2,'0')}`;
+    const count = APP.diaryIndex.filter(e => e.date.startsWith(monthStr)).length;
+    heatmapData.push(count);
+  }
+
+  // Replace with actual squares
+  container.innerHTML = heatmapData.map(count => {
+    const max = Math.max(...heatmapData, 1);
+    const intensity = count / max;
+    const r = 232 - Math.round(intensity * 60);
+    const g = 168 - Math.round(intensity * 40);
+    const b = 124 - Math.round(intensity * 30);
+    const bg = count > 0 ? `rgb(${r},${g},${b})` : 'var(--border-light)';
+    return `<div style="aspect-ratio:1;border-radius:6px;background:${bg};display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:${count > 3 ? '#fff' : 'var(--text-muted)'};font-weight:${count > 0 ? '600' : '400'};" title="${count}天">${count || ''}</div>`;
+  }).join('');
+}
+
+function renderAchievements() {
+  const container = document.getElementById('stats-achievements');
+  const totalDays = APP.diaryIndex.length;
+  const streak = (() => {
+    let s = 0;
+    const sorted = [...APP.diaryIndex].sort((a,b) => b.date.localeCompare(a.date));
+    let d = new Date();
+    for (let i = 0; i < 365; i++) {
+      const ds = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+      if (sorted.find(e => e.date === ds)) s++;
+      else if (ds !== todayStr()) break;
+      d.setDate(d.getDate() - 1);
+    }
+    return s;
+  })();
+  const reviews = APP.weeklyIndex.length;
+
+  const achievements = [
+    { id: 'first', name: '🎯 第一次记录', unlocked: totalDays >= 1, date: totalDays >= 1 ? APP.diaryIndex[APP.diaryIndex.length-1]?.date : '' },
+    { id: 'week', name: '🔥 坚持一周', unlocked: streak >= 7, progress: `${Math.min(streak,7)}/7` },
+    { id: 'two_weeks', name: '💪 坚持两周', unlocked: streak >= 14, progress: `${Math.min(streak,14)}/14` },
+    { id: 'month', name: '🌙 坚持一个月', unlocked: streak >= 30, progress: `${Math.min(streak,30)}/30` },
+    { id: 'first_review', name: '📋 第一次复盘', unlocked: reviews >= 1 },
+    { id: 'ten_reviews', name: '🌟 完成十次复盘', unlocked: reviews >= 10, progress: `${Math.min(reviews,10)}/10` },
+    { id: 'fifty_days', name: '💫 记录五十天', unlocked: totalDays >= 50, progress: `${Math.min(totalDays,50)}/50` },
+    { id: 'hundred_days', name: '💯 记录一百天', unlocked: totalDays >= 100, progress: `${Math.min(totalDays,100)}/100` },
+    { id: 'first_special', name: '⭐ 第一个特别标注', unlocked: APP.diaryIndex.some(e => e.label || e.customLabel) },
+  ];
+
+  container.innerHTML = achievements.map(a => `
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:${a.unlocked ? 'var(--success-light)' : 'var(--bg-alt)'};border-radius:var(--radius-sm);border:1px solid ${a.unlocked ? 'var(--success)' : 'var(--border-light)'};opacity:${a.unlocked ? 1 : 0.6};">
+      <span style="font-size:1.5rem;">${a.unlocked ? '✅' : '🔒'}</span>
+      <div style="flex:1;">
+        <div style="font-weight:600;font-size:0.9rem;">${a.name}</div>
+        ${a.unlocked && a.date ? `<div style="font-size:0.78rem;color:var(--text-muted);">解锁于 ${a.date}</div>` : ''}
+        ${!a.unlocked && a.progress ? `<div style="font-size:0.78rem;color:var(--text-muted);">进度: ${a.progress}</div>` : ''}
+      </div>
+      ${a.unlocked ? '<span style="color:var(--success);font-weight:600;font-size:0.8rem;">已解锁</span>' : ''}
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// 11. SETTINGS PAGE
+// ============================================================
+
+function loadSettingsPage() {
+  const s = APP.settings;
+  document.getElementById('settings-ai-enabled').checked = s.ai?.enabled || false;
+  document.getElementById('settings-ai-url').value = s.ai?.apiUrl || 'https://api.deepseek.com';
+  document.getElementById('settings-ai-key').value = s.ai?.apiKey || '';
+  document.getElementById('settings-ai-model').value = s.ai?.model || 'deepseek-chat';
+  document.getElementById('settings-bailian-key').value = s.bailian?.apiKey || '';
+  document.getElementById('settings-ai-inspiration').checked = s.ai?.features?.inspiration !== false;
+  document.getElementById('settings-ai-poetry').checked = s.ai?.features?.poetry !== false;
+  document.getElementById('settings-ai-english').checked = s.ai?.features?.english !== false;
+  document.getElementById('settings-ai-image').checked = s.ai?.features?.image || false;
+  document.getElementById('settings-dark-mode').checked = s.theme?.dark || false;
+  document.getElementById('settings-autosave').value = s.autosave || 30;
+    document.getElementById('settings-path-display').textContent = s.storage?.path || '尚未选择存储位置';
+  const mobileNote = document.getElementById('settings-mobile-note');
+  if (mobileNote && Storage.isMobile()) {
+    mobileNote.style.display = '';
+  }
+}
+
+function saveSettings() {
+  const s = APP.settings;
+  s.ai.enabled = document.getElementById('settings-ai-enabled').checked;
+  s.ai.apiUrl = document.getElementById('settings-ai-url').value || 'https://api.deepseek.com';
+  s.ai.apiKey = document.getElementById('settings-ai-key').value;
+  s.ai.model = document.getElementById('settings-ai-model').value;
+  s.bailian.apiKey = document.getElementById('settings-bailian-key').value;
+  s.ai.features.inspiration = document.getElementById('settings-ai-inspiration').checked;
+  s.ai.features.poetry = document.getElementById('settings-ai-poetry').checked;
+  s.ai.features.english = document.getElementById('settings-ai-english').checked;
+  s.ai.features.image = document.getElementById('settings-ai-image').checked;
+  s.autosave = parseInt(document.getElementById('settings-autosave').value) || 30;
+  Storage.saveSettings();
+  showToast('设置已保存', '⚙️');
+}
+
+function toggleDarkMode() {
+  const dark = document.getElementById('settings-dark-mode').checked;
+  APP.settings.theme.dark = dark;
+  document.documentElement.classList.toggle('dark', dark);
+  Storage.saveSettings();
+  // Update header background
+  const header = document.querySelector('header');
+  if (header) {
+    header.style.background = dark ? 'rgba(44,36,32,0.85)' : 'rgba(255,248,240,0.85)';
+  }
+}
+
+async function selectStorageFolder() {
+  const success = await Storage.selectFolder();
+  if (success) {
+    document.getElementById('settings-path-display').textContent = APP.settings.storage.path;
+    showToast('存储位置已设置', '📁');
+  }
+}
+
+function exportAll() {
+  const data = {
+    version: APP.version,
+    exportedAt: new Date().toISOString(),
+    diaryIndex: APP.diaryIndex,
+    weeklyIndex: APP.weeklyIndex,
+    settings: APP.settings
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `giannis-diary-export-${todayStr()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('📦 导出完成', '✅');
+}
+// ============================================================
+// 12. INIT
+// ============================================================
+
+async function initApp() {
+  // Init markdown-it
+  APP.md = window.markdownit({ html: false, breaks: true, linkify: true });
+
+  // Load settings & indexes
+  const hasStorage = await Storage.init();
+
+  // Apply dark mode
+  if (APP.settings.theme?.dark) {
+    document.documentElement.classList.add('dark');
+    const header = document.querySelector('header');
+    if (header) header.style.background = 'rgba(44,36,32,0.85)';
+  }
+
+  // Set current date
+  APP.currentDate = todayStr();
+
+  // Handle hash routing
+  const hash = window.location.hash || '#/daily';
+  const page = hash.replace('#/', '') || 'daily';
+  const validPages = ['daily', 'weekly', 'gallery', 'stats', 'settings'];
+
+  // If no storage configured, show settings first
+  if (!hasStorage && page !== 'settings') {
+    // Mobile: auto-configure silently
+    if (Storage.isMobile()) {
+      // Already configured in Storage.init(), just navigate
+    } else {
+      navigate('settings');
+      setTimeout(() => {
+        showModal('🌿 欢迎来到 Giannis · 拾光录',
+          `<div style="text-align:center;padding:10px 0;">
+            <div style="font-size:3rem;margin-bottom:12px;">🌿</div>
+            <p style="line-height:1.8;">
+              欢迎，Giannis。<br>
+              在开始之前，请先选择一个存放日记的文件夹。<br>
+              你的所有回忆都将安全地保存在你的电脑里。
+            </p>
+            <p style="font-size:0.9rem;color:var(--text-muted);margin-top:12px;">
+              （推荐使用 Chrome 或 Edge 浏览器获得最佳体验）
+            </p>
+          </div>`,
+          `<button class="btn btn-primary" onclick="closeModal(); document.getElementById('settings-path-display').textContent='选择中...'; selectStorageFolder().then(() => { if(APP.rootDirHandle) { showToast('🎉 准备好了，开始记录吧！', '🌿'); navigate('daily'); } });">📁 选择文件夹</button>`
+        );
+      }, 500);
+      }
+    } else {
+    navigate(validPages.includes(page) ? page : 'daily');
+    // Rebuild index on start
+    if (hasStorage) {
+      await Storage.rebuildIndex();
+    }
+  }
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    // Cmd+S / Ctrl+S
+    if ((e.metaKey || e.ctrlKey) && e.key === 's') {
+      e.preventDefault();
+      if (APP.currentPage === 'daily') saveDailyEntry();
+      else if (APP.currentPage === 'weekly') saveWeeklyReview();
+    }
+    // Cmd+K / Ctrl+K - search (placeholder)
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      e.preventDefault();
+      showToast('🔍 搜索功能开发中...', '🔍');
+    }
+  });
+
+  // Handle hashchange
+  window.addEventListener('hashchange', () => {
+    const newHash = window.location.hash.replace('#/', '') || 'daily';
+    if (validPages.includes(newHash) && newHash !== APP.currentPage) {
+      navigate(newHash);
+    }
+  });
+
+  console.log(`🌿 Giannis · 拾光录 v${APP.version} loaded`);
+  console.log(`📝 ${APP.diaryIndex.length} diary entries, ${APP.weeklyIndex.length} weekly reviews`);
+}
+
+// ============================================================
+// 13. SERVICE WORKER CHECK (PWA ready)
+// ============================================================
+
+if ('serviceWorker' in navigator) {
+  // Placeholder for future PWA support
+}
+
+
+  // Register Service Worker for PWA
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      console.log('🌿 PWA: Service Worker registered');
+    }).catch(err => {
+      console.log('🌿 PWA: SW registration skipped (running locally?)');
+    });
+  }
+
+// ============================================================
+// START
+// ============================================================
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+
+<!-- =============================================
+     Bottom Navigation (Mobile)
+     ============================================= -->
+<nav class="bottom-nav" id="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="bottom-nav-item active" data-route="daily" onclick="navigate('daily')">
+      <span class="nav-icon">📝</span>
+      <span>今日</span>
+    </button>
+    <button class="bottom-nav-item" data-route="gallery" onclick="navigate('gallery')">
+      <span class="nav-icon">📅</span>
+      <span>回顾</span>
+    </button>
+    <button class="bottom-nav-item" data-route="weekly" onclick="navigate('weekly')">
+      <span class="nav-icon">📋</span>
+      <span>周记</span>
+    </button>
+    <button class="bottom-nav-item" data-route="stats" onclick="navigate('stats')">
+      <span class="nav-icon">📊</span>
+      <span>统计</span>
+    </button>
+    <button class="bottom-nav-item" data-route="settings" onclick="navigate('settings')">
+      <span class="nav-icon">⚙️</span>
+      <span>设置</span>
+    </button>
+  </div>
+</nav>
+
+</body>
+</html>

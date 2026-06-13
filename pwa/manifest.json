@@ -1,0 +1,16 @@
+{
+  "name": "Giannis · 拾光录",
+  "short_name": "拾光录",
+  "description": "你的温暖日记与周复盘伴侣",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFF8F0",
+  "theme_color": "#E8A87C",
+  "categories": ["lifestyle", "productivity"],
+  "icons": [
+    { "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23E8A87C'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white'%3E🌿%3C/text%3E%3C/svg%3E", "sizes": "192x192", "type": "image/svg+xml" },
+    { "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23E8A87C'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white'%3E🌿%3C/text%3E%3C/svg%3E", "sizes": "512x512", "type": "image/svg+xml" }
+  ],
+  "splash_pages": null
+}
